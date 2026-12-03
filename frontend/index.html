@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple full-stack task manager built with JavaScript and Node.js.">
+  <title>Smart Todo | Stay on track</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✓</span><span>smart<span class="brand-light">todo</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <div class="side-link active"><span>▦</span> My tasks</div>
+      <div class="side-note"><span class="status-dot"></span> Your personal planner</div>
+      <div class="sidebar-bottom"><div class="avatar">ST</div><div><strong>Student workspace</strong><small>Keep making progress</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">YOUR DAY, ORGANIZED</p><h1>My tasks<span class="wave">✦</span></h1><p class="subtitle">Small steps every day lead to big results.</p></div><div class="today-pill" id="todayLabel">Today</div></header>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Total tasks</p><strong id="totalCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Remaining</p><strong id="pendingCount">0</strong></div></article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading"><div><h2>Task overview</h2><p>Manage what you need to get done.</p></div><span class="live-label"><i></i> Live tasks</span></div>
+        <form id="taskForm" class="task-form">
+          <div class="input-wrap"><label for="taskTitle">TASK TITLE</label><input id="taskTitle" name="title" maxlength="120" placeholder="e.g. Finish JavaScript homework..." required></div>
+          <div class="form-row">
+            <div class="input-wrap"><label for="taskDescription">DESCRIPTION <span>(OPTIONAL)</span></label><input id="taskDescription" name="description" maxlength="500" placeholder="Add a few details"></div>
+            <div class="input-wrap priority-wrap"><label for="taskPriority">PRIORITY</label><select id="taskPriority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+            <button class="add-button" type="submit"><span>＋</span> Add task</button>
+          </div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+
+        <div class="toolbar"><div class="filters" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all" type="button">All</button><button class="filter" data-filter="pending" type="button">Pending</button><button class="filter" data-filter="completed" type="button">Completed</button></div><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search tasks..." aria-label="Search tasks"></label></div>
+        <div id="taskList" class="task-list"><div class="loading">Loading your tasks...</div></div>
+        <div class="panel-footer"><span id="footerCount">0 tasks</span><span>Progress over perfection ✨</span></div>
+      </section>
+      <footer class="page-footer">Built for focus. Powered by small wins.</footer>
+    </main>
+  </div>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE A CHANGE</p><h2>Edit task</h2></div><button class="icon-button" type="button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="editId">
+      <div class="input-wrap"><label for="editTitle">TASK TITLE</label><input id="editTitle" maxlength="120" required></div>
+      <div class="input-wrap"><label for="editDescription">DESCRIPTION</label><input id="editDescription" maxlength="500"></div>
+      <div class="input-wrap"><label for="editPriority">PRIORITY</label><select id="editPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelEdit">Cancel</button><button type="submit" class="add-button">Save changes</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
